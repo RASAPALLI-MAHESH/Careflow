@@ -1,0 +1,7 @@
+apiVersion: 1
+providers:
+  - name: CareFlow
+    folder: CareFlow
+    type: file
+    options:
+      path: /var/lib/grafana/dashboards

@@ -1,0 +1,17 @@
+groups:
+  - name: careflow
+    rules:
+      - alert: CareFlowDown
+        expr: up{job="hospital"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: CareFlow cannot be scraped by Prometheus
+      - alert: CareFlowServerErrors
+        expr: increase(hospital_errors_total[5m]) > 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: CareFlow returned server errors during the last five minutes

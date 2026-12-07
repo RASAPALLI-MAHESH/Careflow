@@ -1,0 +1,36 @@
+{
+  "name": "hospital-devops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareFlow hospital operations and DevOps laboratory",
+  "scripts": {
+    "prestart": "npm run build",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "dev:ui": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "check": "node scripts/check.js && npm run build",
+    "pretest": "npm run build",
+    "test": "node --test",
+    "seed": "node scripts/seed.js",
+    "smoke": "node scripts/smoke.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "0.7.19",
+    "@astryxdesign/theme-neutral": "0.7.19",
+    "@stylexjs/stylex": "^0.19.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "0.7.19",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1"
+  }
+}
